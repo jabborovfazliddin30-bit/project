@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style5.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <h1>Table Tennis News</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#latest">Latest</a>
+      <a href="#players">Players</a>
+      <a href="#events">Events</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>World Championship: Thrilling 7-Game Final!</h2>
+      <p>Fans witnessed one of the most intense finals in table tennis history as the champion secured victory in a nail-biting 4–3 finish.</p>
+      <a class="btn" href="#">Read More</a>
+    </div>
+    <img src="https://t4.ftcdn.net/jpg/12/01/60/07/360_F_1201600753_tUAAd7xrFntpoTKtyBYHdFaz8R6TmTUP.jpg" alt="table tennis action">
+  </section>
+
+  <section id="latest" class="news-section">
+    <article class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWp7iOkLynOiIb0QN8yoLxvMni-jx3qTrWJQ&s" alt="table tennis player">
+      <h3>Rising Star Shocks Top Seed</h3>
+      <p>19-year-old newcomer stuns the table tennis world with a surprise quarterfinal win over the world number one.</p>
+      <div class="meta">Aug 20, 2025 • Players</div>
+    </article>
+
+    <article class="card">
+      <img src="https://tabletennisuniversity.com/wp-content/uploads/2021/02/Table_tennis_Rio_2007-1-1.jpg" alt="table tennis match">
+      <h3>Mixed Doubles Championship Decided</h3>
+      <p>Dynamic duo secures their third straight title after a flawless performance throughout the tournament.</p>
+      <div class="meta">Aug 19, 2025 • Doubles</div>
+    </article>
+
+    <article class="card">
+      <img src="https://www.mevents.org.hk/images/event/ittf/photo_ittf_2019_05.jpg" alt="table tennis fans">
+      <h3>Fans Return to Packed Arenas</h3>
+      <p>Stadiums come alive again as thousands of fans cheer their favorite players after years of restricted attendance.</p>
+      <div class="meta">Aug 18, 2025 • Events</div>
+    </article>
+
+    <article class="card">
+      <img src="https://isddubai.com/wp-content/uploads/2016/09/The-best-table-tennis-coaches-in-dubai-sports-city-is-at-ISD-Table-Tennis.jpg" alt="training session">
+      <h3>Inside the Training Camp</h3>
+      <p>Exclusive look at how top athletes prepare physically and mentally for the biggest matches of their careers.</p>
+      <div class="meta">Aug 17, 2025 • Training</div>
+    </article>
+  </section>
+
+  <footer>
+    © 2025 Table Tennis news
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const cards=document.querySelectorAll('.card');
+      cards.forEach((c,i)=>{
+        setTimeout(()=>c.classList.add('show'),i*200);
+      });
+    });
+  </script>
+</body>
+</html>

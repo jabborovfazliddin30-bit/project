@@ -1,0 +1,139 @@
+
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa6bf;
+      --accent:#ff3b30;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.03);
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: linear-gradient(180deg,#071021 0%, #081322 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+    }
+
+    /* Page container */
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:22px;
+      align-items:start;
+      animation:pageFade 700ms ease both;
+    }
+
+    @keyframes pageFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+    /* Header */
+    header{
+      grid-column:1 / -1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:6px;
+    }
+
+    .brand{
+      display:flex;gap:14px;align-items:center
+    }
+    .logo{
+      width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.6);
+      transform:translateY(-4px);
+      animation:logoPop 700ms cubic-bezier(.2,.9,.3,1);
+    }
+    @keyframes logoPop{from{transform:translateY(-18px) scale(.85);opacity:0}to{transform:translateY(-4px) scale(1);opacity:1}}
+
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;color:var(--muted);font-size:13px}
+
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;transition:all .22s}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.03);transform:translateY(-3px)}
+
+    /* Ticker */
+    .ticker{
+      grid-column:1 / -1;
+      margin:12px 0 18px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:10px 14px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+    }
+    .ticker .marquee{display:inline-block;white-space:nowrap;animation:marquee 18s linear infinite}
+    @keyframes marquee{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+    /* Main column */
+    main{background:linear-gradient(180deg,var(--glass),var(--glass-2));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .hero{
+      display:grid;grid-template-columns: 1fr 300px;gap:18px;align-items:stretch;margin-bottom:18px
+    }
+    .hero .lead{
+      padding:8px 12px;border-radius:12px;display:flex;flex-direction:column;gap:12px;justify-content:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      transform-origin:left center;animation:slideInLeft .7s cubic-bezier(.2,.9,.3,1);
+    }
+    @keyframes slideInLeft{from{transform:translateX(-16px);opacity:0}to{transform:none;opacity:1}}
+
+    .lead h2{margin:0;font-size:22px}
+    .lead p{margin:0;color:var(--muted)}
+    .lead .cta{display:inline-block;margin-top:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent), #ff6b5a);font-weight:700;color:#fff;text-decoration:none;box-shadow:0 8px 30px rgba(255,59,48,0.12);transition:transform .18s}
+    .lead .cta:hover{transform:translateY(-4px)}
+    .hero .hero-image{overflow:hidden;border-radius:12px;position:relative}
+    .hero img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+    .hero-image:hover img{transform:scale(1.06) rotate(-0.6deg)}
+
+    /* News grid */
+    .news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:12px;align-items:flex-start;transition:transform .22s,box-shadow .22s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .card img{width:120px;height:80px;object-fit:cover;border-radius:10px;flex-shrink:0}
+    .card h3{margin:0 0 6px;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .meta{font-size:12px;color:var(--muted);margin-top:8px}
+
+    /* Right column (sidebar) */
+    aside{position:sticky;top:26px}
+    .sidebar-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.03)}
+    .search{display:flex;gap:8px}
+    .search input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{padding:8px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .12s}
+    .tag:hover{transform:translateY(-4px)}
+
+    /* Footer */
+    footer{grid-column:1 / -1;margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .wrap{grid-template-columns:1fr; padding:12px}
+      .hero{grid-template-columns:1fr}
+      .news-grid{grid-template-columns:1fr}
+      aside{position:static}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+
+    /* subtle entry animations for cards */
+    .card{opacity:0;transform:translateY(12px)}
+    .card.show{opacity:1;transform:none;transition:opacity .5s ease, transform .5s cubic-bezier(.2,.9,.3,1)}
+
+    /* theme toggle */
+    .theme-toggle{display:flex;align-items:center;gap:8px}
+    .switch{width:48px;height:28px;background:rgba(255,255,255,0.06);border-radius:999px;padding:4px;display:flex;align-items:center;cursor:pointer}
+    .knob{width:20px;height:20px;border-radius:999px;background:#fff;transform:translateX(0);transition:transform .22s}
+    .switch.on{background:linear-gradient(90deg,#2dd4bf,#34d399)}
+    .switch.on .knob{transform:translateX(20px)}
+
+   
+
+ 
